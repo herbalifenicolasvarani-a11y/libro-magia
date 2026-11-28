@@ -1,17 +1,15 @@
 {
   "name": "Schedario Magico",
   "short_name": "Schedario",
-  "description": "Archivio del Prestigiatore — Gestione giochi e tecniche",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#09090d",
-  "theme_color": "#d4a345",
+  "theme_color": "#09090d",
   "icons": [
     {
-      "src": "attività/icone/icon-1024.png",
+      "src": "icon-1024.png",
       "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
