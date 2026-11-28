@@ -1,6 +1,6 @@
 {
   "name": "Schedario Magico",
-  "short_name": "Schedario",
+  "short_name": "Libro di magia",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#09090d",
