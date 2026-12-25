@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Libro di Magia — PASSAGGI v8 privata collegata</title>
+  <title>Libro di Magia — PASSAGGI v8 privata corretta</title>
   <link rel="icon" href="icon-1024.png" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="icon-1024.png">
   <link rel="manifest" href="manifest.json">
@@ -571,7 +571,7 @@
   </style>
 </head>
 <body class="locked min-h-screen flex flex-col antialiased selection:bg-brass-500 selection:text-velvet-950">
-  <div role="banner" style="display:block;width:100%;margin:0;padding:8px 14px;background:rgba(212,163,69,.14);color:#e5be6b;text-align:center;font-size:13px;font-weight:800;letter-spacing:.03em;border-bottom:1px solid rgba(212,163,69,.35);box-sizing:border-box">PASSAGGI v8 privata collegata · accesso richiesto · 25-12-2026</div>
+  <div role="banner" style="display:block;width:100%;margin:0;padding:8px 14px;background:rgba(212,163,69,.14);color:#e5be6b;text-align:center;font-size:13px;font-weight:800;letter-spacing:.03em;border-bottom:1px solid rgba(212,163,69,.35);box-sizing:border-box">PASSAGGI v8 privata corretta · accesso richiesto · 25-12-2026</div>
   <div id="auth-bar" class="bg-velvet-950/95 border-b border-brass-500/20 px-3 sm:px-6 py-2 text-xs">
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <div id="auth-status-text" class="text-stone-400">
@@ -935,7 +935,7 @@
     // Sincronizzazione predisposta ma NON attiva nella prova: per attivarla servono
     // ok di Nicolas, backup dei giochi veri e verifica regole Firebase sul nuovo percorso.
     const SYNC_ENABLED = true;
-    const FIREBASE_PATH = "libro_di_magia_copia/mainData";
+    const FIREBASE_PATH = "libro_di_magia/mainData";
     let fbDb = null;
     let isApplyingRemoteUpdate = false;
 
@@ -985,7 +985,7 @@
       fbDb.ref(FIREBASE_PATH).on("value", (snapshot) => {
         if (!firebase.auth || !firebase.auth().currentUser) return;
         const remoteData = snapshot.val();
-        if (!remoteData || !Array.isArray(remoteData.categories) || !Array.isArray(remoteData.tricks) || remoteData.tricks.length === 0) {
+        if (!remoteData || remoteData.appVersion !== 'v8-328' || !Array.isArray(remoteData.categories) || !Array.isArray(remoteData.tricks) || remoteData.tricks.length === 0) {
           return;
         }
         const currentSerialized = JSON.stringify({
@@ -1048,7 +1048,7 @@
       try {
         const snap = await fbDb.ref(FIREBASE_PATH).once("value");
         const cloudVal = snap.val();
-        if (cloudVal && Array.isArray(cloudVal.categories) && Array.isArray(cloudVal.tricks) && cloudVal.tricks.length > 0) {
+        if (cloudVal && cloudVal.appVersion === 'v8-328' && Array.isArray(cloudVal.categories) && Array.isArray(cloudVal.tricks) && cloudVal.tricks.length > 0) {
           appState.categories = cloudVal.categories;
           appState.tricks = cloudVal.tricks;
           if (Array.isArray(cloudVal.quickFilters)) appState.quickFilters = cloudVal.quickFilters;
@@ -1059,12 +1059,16 @@
           renderAll();
           setPrivateGate(false);
           attachDatabaseRealtimeListener();
+        } else if (cloudVal && Array.isArray(cloudVal.tricks) && cloudVal.tricks.length > 0) {
+          setPrivateGate(true, "Sei collegato. Nel cloud ci sono ancora le " + cloudVal.tricks.length + " schede vecchie: tocca Importa qui sotto e scegli il file backup con le 328 schede.");
+          showGateImport(true);
         } else {
           setPrivateGate(true, "Accesso riuscito. Manca solo il primo caricamento: tocca il pulsante qui sotto e scegli il file backup con le 328 schede.");
           showGateImport(true);
         }
       } catch (err) {
-        setPrivateGate(true, "Accesso riuscito, ma non riesco a leggere le schede dal cloud. Controlla la connessione e ricarica la pagina.");
+        setPrivateGate(true, "Sei collegato, ma non riesco a leggere le schede dal cloud. Puoi comunque importare il file backup con le 328 schede qui sotto.");
+        showGateImport(true);
       }
       cloudLoadInProgress = false;
     }
@@ -1199,7 +1203,8 @@
     await saveStateToStorage({
     categories: appState.categories,
     tricks: appState.tricks,
-    quickFilters: getQuickFilters()
+    quickFilters: getQuickFilters(),
+    appVersion: 'v8-328'
   });
 }
 let appState = {
@@ -3343,14 +3348,24 @@ async function repeatStoryboardFrame(trickId, frameId) {
          appState.activeCategory = appState.categories[0]?.id || 'ALL';
          appState.selectedTrickId = appState.tricks[0]?.id || null;
          await persistState();
+         let cloudOk = false;
+         try {
+           const snap2 = await fbDb.ref(FIREBASE_PATH).once('value');
+           const v2 = snap2.val();
+           cloudOk = !!(v2 && v2.appVersion === 'v8-328' && Array.isArray(v2.tricks) && v2.tricks.length === appState.tricks.length);
+         } catch (e2) {}
          renderAll();
-         if (window.firebase && firebase.auth && firebase.auth().currentUser) {
+         if (window.firebase && firebase.auth && firebase.auth().currentUser && cloudOk) {
            cloudLoadedForUid = firebase.auth().currentUser.uid;
            showGateImport(false);
            setPrivateGate(false);
            attachDatabaseRealtimeListener();
+           showToast('Backup importato e salvato nel cloud!', 'success');
+         } else if (window.firebase && firebase.auth && firebase.auth().currentUser) {
+           setPrivateGate(true, 'Schede importate sul telefono ma non salvate nel cloud. Controlla la connessione e riprova Importa.');
+           showGateImport(true);
+           showToast('Salvataggio cloud non riuscito.', 'error');
          }
-         showToast('Backup importato!', 'success');
        }
      } catch (err) {
        showToast('File JSON non valido.', 'error');
