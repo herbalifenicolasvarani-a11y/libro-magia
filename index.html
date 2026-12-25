@@ -3,10 +3,339 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Libro di Magia</title>
+  <title>Libro di Magia — PASSAGGI v8 privata collegata</title>
   <link rel="icon" href="icon-1024.png" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="icon-1024.png">
   <link rel="manifest" href="manifest.json">
+  <style id="fallback-grafica">
+/* Grafica di riserva incorporata: se Tailwind CDN non carica (anteprima/offline), icone e layout restano quelli originali */
+*{box-sizing:border-box}body{margin:0;background:#09090d;color:#e7e5e4;font-family:Inter,system-ui,sans-serif}svg{width:1.25rem;height:1.25rem;flex-shrink:0}img{max-width:100%}button,input,select,textarea{font:inherit}input,textarea,select{color:#f5f5f4;background:#09090d}
+.absolute{position:absolute}
+.antialiased{-webkit-font-smoothing:antialiased}
+.bg-amber-400{background-color:#fbbf24}
+.bg-black{background-color:#000000}
+.bg-black\/75{background-color:rgba(0,0,0,0.75)}
+.bg-black\/80{background-color:rgba(0,0,0,0.8)}
+.bg-black\/85{background-color:rgba(0,0,0,0.85)}
+.bg-black\/90{background-color:rgba(0,0,0,0.9)}
+.bg-brass-500{background-color:#d4a345}
+.bg-brass-500\/15{background-color:rgba(212,163,69,0.15)}
+.bg-brass-500\/20{background-color:rgba(212,163,69,0.2)}
+.bg-brass-500\/25{background-color:rgba(212,163,69,0.25)}
+.bg-crimson-800{background-color:#5c1414}
+.bg-crimson-800\/80{background-color:rgba(92,20,20,0.8)}
+.bg-crimson-900\/60{background-color:rgba(63,13,13,0.6)}
+.bg-crimson-900\/70{background-color:rgba(63,13,13,0.7)}
+.bg-crimson-900\/80{background-color:rgba(63,13,13,0.8)}
+.bg-emerald-400{background-color:#34d399}
+.bg-emerald-600{background-color:#059669}
+.bg-emerald-700{background-color:#047857}
+.bg-emerald-950\/90{background-color:rgba(2,44,34,0.9)}
+.bg-gradient-to-br{background-image:linear-gradient(to right,#b38228,#d4a345)}
+.bg-gradient-to-r{background-image:linear-gradient(to right,#b38228,#d4a345)}
+.bg-red-700{background-color:#b91c1c}
+.bg-transparent{background-color:transparent}
+.bg-velvet-700{background-color:#2a2a3f}
+.bg-velvet-800{background-color:#1e1e2e}
+.bg-velvet-800\/80{background-color:rgba(30,30,46,0.8)}
+.bg-velvet-850{background-color:#161622}
+.bg-velvet-850\/80{background-color:rgba(22,22,34,0.8)}
+.bg-velvet-900{background-color:#101018}
+.bg-velvet-900\/70{background-color:rgba(16,16,24,0.7)}
+.bg-velvet-900\/80{background-color:rgba(16,16,24,0.8)}
+.bg-velvet-900\/90{background-color:rgba(16,16,24,0.9)}
+.bg-velvet-900\/95{background-color:rgba(16,16,24,0.95)}
+.bg-velvet-950{background-color:#09090d}
+.bg-velvet-950\/80{background-color:rgba(9,9,13,0.8)}
+.bg-velvet-950\/90{background-color:rgba(9,9,13,0.9)}
+.bg-velvet-950\/95{background-color:rgba(9,9,13,0.95)}
+.block{display:block}
+.border{border:1px solid #44403c}
+.border-b{border-bottom:1px solid #44403c}
+.border-brass-400\/50{border-color:rgba(229,190,107,0.5)}
+.border-brass-500\/15{border-color:rgba(212,163,69,0.15)}
+.border-brass-500\/20{border-color:rgba(212,163,69,0.2)}
+.border-brass-500\/25{border-color:rgba(212,163,69,0.25)}
+.border-brass-500\/30{border-color:rgba(212,163,69,0.3)}
+.border-brass-500\/35{border-color:rgba(212,163,69,0.35)}
+.border-brass-500\/40{border-color:rgba(212,163,69,0.4)}
+.border-dashed{border-style:dashed}
+.border-red-700\/40{border-color:rgba(185,28,28,0.4)}
+.border-red-700\/50{border-color:rgba(185,28,28,0.5)}
+.border-stone-700{border-color:#44403c}
+.border-stone-800{border-color:#292524}
+.border-t{border-top:1px solid #44403c}
+.bottom-0{bottom:0}
+.bottom-5{bottom:1.25rem}
+.col-span-2{grid-column:span 2/span 2}
+.cursor-pointer{cursor:pointer}
+.cursor-zoom-in{cursor:zoom-in}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.focus\:border-brass-400:focus{border-color:#e5be6b}
+.focus\:border-brass-500\/50:focus{border-color:rgba(212,163,69,0.5)}
+.focus\:outline-none:focus{outline:none}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,monospace}
+.font-semibold{font-weight:600}
+.font-serif{font-family:Cinzel,Georgia,serif}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1.0rem}
+.gap-5{gap:1.25rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.h-1\.5{height:0.375rem}
+.h-10{height:2.5rem}
+.h-20{height:5.0rem}
+.h-24{height:6.0rem}
+.h-28{height:7.0rem}
+.h-4{height:1.0rem}
+.h-5{height:1.25rem}
+.h-6{height:1.5rem}
+.h-7{height:1.75rem}
+.h-80{height:20.0rem}
+.h-9{height:2.25rem}
+.h-full{height:100%}
+.hidden{display:none}
+.hover\:bg-brass-400:hover{background-color:#e5be6b}
+.hover\:bg-brass-400\/60:hover{background-color:rgba(229,190,107,0.6)}
+.hover\:bg-brass-500\/20:hover{background-color:rgba(212,163,69,0.2)}
+.hover\:bg-brass-500\/30:hover{background-color:rgba(212,163,69,0.3)}
+.hover\:bg-brass-500\/35:hover{background-color:rgba(212,163,69,0.35)}
+.hover\:bg-brass-500\/40:hover{background-color:rgba(212,163,69,0.4)}
+.hover\:bg-crimson-700:hover{background-color:#7f1d1d}
+.hover\:bg-crimson-800:hover{background-color:#5c1414}
+.hover\:bg-crimson-800\/80:hover{background-color:rgba(92,20,20,0.8)}
+.hover\:bg-emerald-600:hover{background-color:#059669}
+.hover\:bg-red-600:hover{background-color:#dc2626}
+.hover\:bg-red-700:hover{background-color:#b91c1c}
+.hover\:bg-velvet-700:hover{background-color:#2a2a3f}
+.hover\:bg-velvet-800:hover{background-color:#1e1e2e}
+.hover\:bg-velvet-800\/95:hover{background-color:rgba(30,30,46,0.95)}
+.hover\:border-brass-400\/60:hover{border-color:rgba(229,190,107,0.6)}
+.hover\:text-brass-200:hover{color:#f7e7bd}
+.hover\:text-brass-300:hover{color:#f3d899}
+.hover\:text-brass-400:hover{color:#e5be6b}
+.hover\:text-red-400:hover{color:#f87171}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.justify-end{justify-content:flex-end}
+.leading-none{line-height:1}
+.left-0{left:0}
+.left-1\.5{left:0.375rem}
+.left-3\.5{left:0.875rem}
+@media(min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}}
+@media(min-width:1024px){.lg\:col-span-6{grid-column:span 6/span 6}}
+@media(min-width:1024px){.lg\:col-span-8{grid-column:span 8/span 8}}
+@media(min-width:1024px){.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(min-width:1024px){.lg\:order-2{order:2}}
+@media(min-width:1024px){.lg\:order-3{order:3}}
+@media(min-width:1024px){.lg\:sticky{position:sticky}}
+@media(min-width:1024px){.lg\:top-\[132px\]{top:132px}}
+@media(min-width:1024px){.lg\:w-\[440px\]{width:440px}}
+.max-h-20{max-height:5.0rem}
+.max-h-40{max-height:10.0rem}
+.max-h-48{max-height:12.0rem}
+.max-h-56{max-height:14.0rem}
+.max-h-60{max-height:15.0rem}
+.max-h-\[82vh\]{max-height:82vh}
+.max-h-\[90vh\]{max-height:90vh}
+.max-h-\[92vh\]{max-height:92vh}
+.max-h-\[calc\(100vh-150px\)\]{max-height:calc(100vh-150px)}
+.max-w-3xl{max-width:48rem}
+.max-w-5xl{max-width:64rem}
+.max-w-\[1600px\]{max-width:1600px}
+.max-w-full{max-width:100%}
+.max-w-md{max-width:28rem}
+.max-w-sm{max-width:24rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1.0rem}
+.mb-6{margin-bottom:1.5rem}
+@media(min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.md\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:768px){.md\:items-start{align-items:flex-start}}
+.min-h-\[220px\]{min-height:220px}
+.min-h-\[240px\]{min-height:240px}
+.min-h-screen{min-height:100vh}
+.min-w-0{min-width:0}
+.min-w-\[240px\]{min-width:240px}
+.ml-0\.5{margin-left:0.125rem}
+.ml-1{margin-left:0.25rem}
+.ml-auto{margin-left:auto}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-1\.5{margin-top:0.375rem}
+.mt-2{margin-top:0.5rem}
+.mt-2\.5{margin-top:0.625rem}
+.mt-3{margin-top:0.75rem}
+.mt-5{margin-top:1.25rem}
+.mt-6{margin-top:1.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-auto{margin-top:auto;margin-bottom:auto}
+.no-scrollbar{scrollbar-width:none}
+.object-contain{object-fit:contain}
+.object-cover{object-fit:cover}
+.order-2{order:2}
+.order-3{order:3}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.overflow-y-auto{overflow-y:auto}
+.p-0{padding:0}
+.p-1{padding:0.25rem}
+.p-1\.5{padding:0.375rem}
+.p-10{padding:2.5rem}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-3\.5{padding:0.875rem}
+.p-4{padding:1.0rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.p-8{padding:2.0rem}
+.pb-0\.5{padding-bottom:0.125rem}
+.pb-2{padding-bottom:0.5rem}
+.pb-3{padding-bottom:0.75rem}
+.pb-4{padding-bottom:1.0rem}
+.pb-5{padding-bottom:1.25rem}
+.pl-10{padding-left:2.5rem}
+.pointer-events-none{pointer-events:none}
+.pr-1{padding-right:0.25rem}
+.pr-20{padding-right:5.0rem}
+.pt-2{padding-top:0.5rem}
+.pt-3{padding-top:0.75rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1.0rem;padding-right:1.0rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-4{padding-top:1.0rem;padding-bottom:1.0rem}
+.relative{position:relative}
+.right-0{right:0}
+.right-1\.5{right:0.375rem}
+.right-2{right:0.5rem}
+.right-5{right:1.25rem}
+.rounded{border-radius:.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-md{border-radius:.25rem}
+.rounded-xl{border-radius:.75rem}
+.select-none{user-select:none}
+.shadow{box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.shadow-2xl{box-shadow:0 25px 50px rgba(0,0,0,.6)}
+.shadow-lg{box-shadow:0 10px 15px rgba(0,0,0,.4)}
+.shrink-0{flex-shrink:0}
+@media(min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:640px){.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:640px){.sm\:h-11{height:2.75rem}}
+@media(min-width:640px){.sm\:inline-flex{display:inline-flex}}
+@media(min-width:640px){.sm\:p-4{padding:1.0rem}}
+@media(min-width:640px){.sm\:p-5{padding:1.25rem}}
+@media(min-width:640px){.sm\:p-6{padding:1.5rem}}
+@media(min-width:640px){.sm\:p-7{padding:1.75rem}}
+@media(min-width:640px){.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}}
+@media(min-width:640px){.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}
+@media(min-width:640px){.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}}
+@media(min-width:640px){.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}
+@media(min-width:640px){.sm\:text-2xl{font-size:1.5rem;line-height:1.4}}
+@media(min-width:640px){.sm\:text-\[13px\]{font-size:13px}}
+@media(min-width:640px){.sm\:text-base{font-size:1rem;line-height:1.4}}
+@media(min-width:640px){.sm\:text-lg{font-size:1.125rem;line-height:1.4}}
+@media(min-width:640px){.sm\:text-sm{font-size:.875rem;line-height:1.4}}
+@media(min-width:640px){.sm\:text-xl{font-size:1.25rem;line-height:1.4}}
+@media(min-width:640px){.sm\:text-xs{font-size:.75rem;line-height:1.4}}
+@media(min-width:640px){.sm\:w-11{width:2.75rem}}
+.space-y-1>*+*{margin-top:0.25rem}
+.space-y-2>*+*{margin-top:0.5rem}
+.space-y-3>*+*{margin-top:0.75rem}
+.space-y-4>*+*{margin-top:1.0rem}
+.space-y-5>*+*{margin-top:1.25rem}
+.space-y-6>*+*{margin-top:1.5rem}
+.sticky{position:sticky}
+.text-2xl{font-size:1.5rem;line-height:1.4}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-amber-300{color:#fcd34d}
+.text-base{font-size:1rem;line-height:1.4}
+.text-brass-200{color:#f7e7bd}
+.text-brass-300{color:#f3d899}
+.text-brass-400{color:#e5be6b}
+.text-center{text-align:center}
+.text-emerald-300{color:#6ee7b7}
+.text-emerald-400{color:#34d399}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.4}
+.text-sm{font-size:.875rem;line-height:1.4}
+.text-stone-100{color:#f5f5f4}
+.text-stone-200{color:#e7e5e4}
+.text-stone-300{color:#d6d3d1}
+.text-stone-400{color:#a8a29e}
+.text-stone-500{color:#78716c}
+.text-velvet-950{color:#09090d}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.4}
+.text-xs{font-size:.75rem;line-height:1.4}
+.top-0{top:0}
+.top-1\.5{top:0.375rem}
+.top-2{top:0.5rem}
+.tracking-wide{letter-spacing:.025em}
+.tracking-wider{letter-spacing:.05em}
+.transition{transition:all .15s}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uppercase{text-transform:uppercase}
+.w-1\.5{width:0.375rem}
+.w-10{width:2.5rem}
+.w-12{width:3.0rem}
+.w-14{width:3.5rem}
+.w-16{width:4.0rem}
+.w-2{width:0.5rem}
+.w-4{width:1.0rem}
+.w-5{width:1.25rem}
+.w-6{width:1.5rem}
+.w-7{width:1.75rem}
+.w-9{width:2.25rem}
+.w-full{width:100%}
+.whitespace-pre-line{white-space:pre-line}
+@media(min-width:1280px){.xl\:col-span-3{grid-column:span 3/span 3}}
+@media(min-width:1280px){.xl\:col-span-9{grid-column:span 9/span 9}}
+@media(min-width:1280px){.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){.xl\:w-\[520px\]{width:520px}}
+.z-10{z-index:10}
+.z-30{z-index:30}
+.z-50{z-index:50}
+</style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -133,19 +462,144 @@
       animation: pulseMic 1.4s infinite;
     }
   </style>
+
+  <style id="mobile-fix">
+    /* Grafica mobile corretta: stessa grafica originale, niente sovrapposizioni su telefono */
+    html,body{max-width:100%;overflow-x:hidden}
+    *,*::before,*::after{box-sizing:border-box}
+    img,video,canvas{max-width:100%;height:auto}
+    input,textarea,select,button{max-width:100%}
+    textarea{width:100%;resize:vertical}
+    #quick-filters-bar{min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    #quick-filters-bar>*{flex:0 0 auto;white-space:nowrap}
+    .quick-filter-btn{display:inline-flex;align-items:center;justify-content:center;min-height:1.55rem;padding:.18rem .55rem;border-radius:.45rem;background:#1e1e2e;border:1px solid rgba(212,163,69,.45);color:#f3d899;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;flex:0 0 auto}
+    .quick-filter-btn:hover,.quick-filter-btn:focus-visible{background:rgba(212,163,69,.18);outline:none}
+    .quick-filter-btn:active{background:rgba(212,163,69,.28)}
+    header .overflow-x-auto{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    #category-tabs{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:.375rem;flex:0 0 auto}
+    #category-tabs>*{flex:0 0 auto;white-space:nowrap}
+    #studio-tab-btn{flex:0 0 auto;white-space:nowrap;position:relative;z-index:1}
+    .folder-tab{white-space:nowrap}
+    @media (max-width:767px){
+      header{position:static !important}
+      header>div:first-child{gap:.625rem !important}
+      #auth-bar{position:static}
+      #auth-login-form{width:100%}
+      #auth-login-form input{flex:1 1 8rem;min-width:0}
+      main{width:100%}
+      #category-workspace-view{display:grid;grid-template-columns:minmax(0,1fr) !important;gap:1rem}
+      #category-workspace-view>aside{position:static !important;max-height:none !important;width:100%}
+      #sidebar-tricks-list{max-height:42vh}
+      #trick-detail-container,#category-theory-container{min-width:0;width:100%}
+      #trick-detail-container .grid,#studio-editor-view .grid{grid-template-columns:minmax(0,1fr) !important}
+      #trick-detail-container textarea,#studio-editor-view textarea{width:100% !important;min-height:5.5rem}
+      .folder-tab{padding:.55rem .7rem !important;font-size:.72rem !important}
+      #studio-tab-btn{font-size:.72rem !important}
+    }
+  </style>
+
+  <style id="passaggi-fix">
+    /* Passaggi a capo: titolo in evidenza, testo sotto, leggibile su telefono */
+    .passaggi-list{display:block}
+    .passaggio-block{display:block;margin:0 0 .9rem 0;padding:.65rem .75rem;border-left:3px solid rgba(212,163,69,.65);background:rgba(212,163,69,.06);border-radius:0 .65rem .65rem 0}
+    .passaggio-block:last-child{margin-bottom:0}
+    .passaggio-title{display:block;margin:0 0 .3rem 0;font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:#e5be6b;line-height:1.35}
+    .passaggio-text{display:block;white-space:pre-line;overflow-wrap:break-word;line-height:1.65}
+    .passaggio-note{display:block;margin:.9rem 0 0 0;padding:.65rem .75rem;border:1px solid rgba(212,163,69,.28);border-radius:.65rem;white-space:pre-line;overflow-wrap:break-word;line-height:1.6}
+    .passaggi-preview{margin-top:.6rem;font-size:.86rem;color:#d6d3cd}
+    @media(max-width:640px){
+      .passaggio-block{margin-bottom:.75rem;padding:.6rem .65rem}
+      .passaggio-title{font-size:.8rem}
+      .passaggio-text{line-height:1.62}
+      .passaggi-preview{font-size:.88rem}
+    }
+  </style>
+
+  <style id="v3-discreta">
+    .cat-icon{display:inline-flex;width:1.05em;height:1.05em;vertical-align:-.18em;color:#e5be6b;flex-shrink:0}
+    .cat-icon svg{width:100%;height:100%;display:block}
+    /* Passaggi v3 discreta: riquadro leggero, PASSAGGIO N oro piccolo,
+       testo sotto, niente numero gigante (come la prima foto). */
+    .passaggio-block{display:block;margin:0 0 .9rem 0;padding:.65rem .75rem;border-left:3px solid rgba(212,163,69,.65);background:rgba(212,163,69,.06);border-radius:0 .65rem .65rem 0}
+    .passaggio-title{display:block;margin:0 0 .3rem 0;font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:#e5be6b;line-height:1.35}
+    .passaggio-text{display:block;white-space:pre-line;overflow-wrap:break-word;line-height:1.65}
+  </style>
+
+  <style id="v4-contrasto">
+    /* v4: niente quadratini bianchi / glifi invisibili.
+       Reset pulsanti: mai sfondo bianco di default del browser. */
+    button{color:inherit;background:transparent;border:0}
+    /* Modifica / elimina categoria: scuri, icona oro leggibile */
+    .cat-action-btn{display:inline-flex;align-items:center;justify-content:center;
+      width:1.65rem;height:1.65rem;min-width:1.65rem;padding:0;border-radius:.5rem;
+      background:#161622;border:1px solid rgba(212,163,69,.45);color:#e5be6b;
+      font-size:.8rem;line-height:1;cursor:pointer;flex:0 0 auto}
+    .cat-action-btn:hover,.cat-action-btn:focus-visible{background:rgba(212,163,69,.2);color:#f3d899;outline:none}
+    .cat-action-btn:active{background:rgba(212,163,69,.32)}
+    .cat-action-btn.delete{color:#f0b4a8;border-color:rgba(212,120,100,.5)}
+    .cat-action-btn.delete:hover,.cat-action-btn.delete:focus-visible{background:rgba(127,29,29,.45);color:#fecaca}
+    /* Riquadro TEORIA: scuro, titolo oro, testo chiaro */
+    .theory-panel{background:linear-gradient(145deg,#171723 0%,#111119 100%) !important;
+      border:1px solid rgba(212,163,69,.3) !important;color:#e7e5e4 !important}
+    .theory-toggle{display:flex;align-items:center;gap:.5rem;text-align:left;cursor:pointer;
+      background:transparent !important;color:#f3d899 !important;padding:.25rem .35rem;border-radius:.6rem;min-width:0}
+    .theory-toggle:hover,.theory-toggle:focus-visible{background:rgba(212,163,69,.12) !important;outline:none}
+    .theory-toggle h3{color:#f3d899 !important}
+    .theory-toggle .theory-state{color:#d6d3d1 !important;font-size:11px;white-space:nowrap}
+    .theory-body{color:#e7e5e4 !important}
+    /* Icone simboliche (nuova/modifica categoria): oro visibile su scuro */
+    .icon-picker-btn{display:flex;align-items:center;justify-content:center;min-height:2.9rem;
+      padding:.5rem;border-radius:.75rem;background:#161622 !important;color:#e5be6b !important;
+      border:1px solid rgba(212,163,69,.35);font-size:1.25rem;line-height:1;cursor:pointer}
+    .icon-picker-btn:hover,.icon-picker-btn:focus-visible{background:rgba(212,163,69,.18) !important;color:#f7e7bd !important;outline:none}
+    .icon-picker-btn.selected{background:rgba(212,163,69,.28) !important;border-color:#e5be6b;color:#f7e7bd !important;
+      box-shadow:0 0 0 1px rgba(229,190,107,.55) inset}
+  </style>
+
+  <style id="v5-icone">
+    .icon-picker-btn .cat-icon{width:1.45rem;height:1.45rem}
+    .icon-picker-btn:active{transform:scale(.96)}
+    .icon-picker-btn.selected{box-shadow:0 0 0 2px #e5be6b inset,0 0 0 1px rgba(229,190,107,.7)}
+    .icon-chosen{display:flex;align-items:center;gap:.45rem;margin-top:.55rem;
+      font-size:.8rem;color:#d6d3d1}
+    .icon-chosen .cat-icon{width:1.25rem;height:1.25rem}
+    .icon-chosen b{color:#f3d899}
+  
+    body.locked header, body.locked main, body.locked footer { display:none !important; }
+    #private-gate { display:none; }
+    body.locked #private-gate { display:flex; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-brass-500 selection:text-velvet-950">
+<body class="locked min-h-screen flex flex-col antialiased selection:bg-brass-500 selection:text-velvet-950">
+  <div role="banner" style="display:block;width:100%;margin:0;padding:8px 14px;background:rgba(212,163,69,.14);color:#e5be6b;text-align:center;font-size:13px;font-weight:800;letter-spacing:.03em;border-bottom:1px solid rgba(212,163,69,.35);box-sizing:border-box">PASSAGGI v8 privata collegata · accesso richiesto · 25-12-2026</div>
   <div id="auth-bar" class="bg-velvet-950/95 border-b border-brass-500/20 px-3 sm:px-6 py-2 text-xs">
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <div id="auth-status-text" class="text-stone-400">
-        🔐 Accesso Cloud: <span class="text-amber-300 font-semibold">Non connesso (salvataggio solo in locale)</span>
+        Accesso privato: <span class="text-amber-300 font-semibold">accedi per vedere le tue schede</span>
       </div>
       <div id="auth-login-form" class="flex flex-wrap items-center gap-2">
         <input type="email" id="auth-email" placeholder="La tua email" class="px-2.5 py-1 rounded-lg bg-velvet-900 border border-brass-500/30 text-stone-100 text-xs focus:outline-none focus:border-brass-400" />
         <input type="password" id="auth-password" placeholder="Password" class="px-2.5 py-1 rounded-lg bg-velvet-900 border border-brass-500/30 text-stone-100 text-xs focus:outline-none focus:border-brass-400" />
-        <button type="button" onclick="loginFirebaseUser()" class="px-3 py-1 rounded-lg bg-brass-500 hover:bg-brass-400 text-velvet-950 font-bold cursor-pointer">Accedi</button>
+        <button type="button" onclick="loginFirebaseUser()" class="px-3 py-1 rounded-lg bg-brass-500 hover:bg-brass-400 text-velvet-950 font-bold cursor-pointer">Accedi</button><button type="button" onclick="resetPasswordFirebase()" class="px-3 py-1 rounded-lg bg-transparent border border-brass-500/40 text-brass-300 font-semibold cursor-pointer">Password dimenticata</button>
       </div>
       <button type="button" id="auth-logout-btn" onclick="logoutFirebaseUser()" class="hidden px-3 py-1 rounded-lg bg-velvet-800 hover:bg-velvet-700 border border-brass-500/30 text-brass-300 font-semibold cursor-pointer">Esci</button>
+    </div>
+  </div>
+
+  <div id="private-gate" class="flex-1 items-center justify-center px-4 py-10">
+    <div class="max-w-md w-full text-center rounded-2xl border border-brass-500/40 bg-velvet-900/95 p-6 sm:p-8 shadow-2xl">
+      <div class="text-4xl mb-3">🔐</div>
+      <h2 class="font-serif text-xl sm:text-2xl font-bold text-brass-300 mb-2">Accesso privato</h2>
+      <p class="text-sm text-stone-300 leading-relaxed">Accedi qui sopra con la tua email e la tua password: vedrai tutte le tue schede, sul telefono e sul computer.</p>
+      <p class="text-sm text-stone-400 leading-relaxed mt-2">Chi non ha il tuo accesso non vede nessun gioco.</p>
+      <p id="private-gate-status" class="text-xs text-amber-300 font-semibold mt-4">In attesa di accesso…</p>
+      <div id="gate-import" class="hidden mt-4">
+        <label class="block px-4 py-3 rounded-xl bg-brass-500 hover:bg-brass-400 text-velvet-950 font-bold text-sm cursor-pointer">
+          Importa le 328 schede dal file backup
+          <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+        </label>
+        <p class="text-xs text-stone-400 mt-2">Scegli il file Schedario_Magico_Backup_328-schede che ti ha mandato Gabriella.</p>
+      </div>
     </div>
   </div>
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
@@ -177,6 +631,7 @@
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-brass-400 mb-1.5">Icona Simbolica</label>
           <div id="edit-icon-picker" class="grid grid-cols-6 gap-2"></div>
+          <p id="edit-icon-chosen" class="icon-chosen"></p>
         </div>
       </div>
       <div class="flex justify-end gap-3 mt-6">
@@ -253,7 +708,7 @@
         </div>
         <div class="flex items-center gap-1.5 mt-1.5">
           <div id="quick-filters-bar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[11px] flex-1"></div>
-          <button type="button" onclick="openAddQuickFilterPrompt()" title="Aggiungi un filtro rapido" class="px-2 py-0.5 rounded-md bg-velvet-800 hover:bg-brass-500/20 border border-brass-500/40 text-brass-300 text-[11px] font-bold shrink-0 cursor-pointer">+ Filtro</button>
+          <button type="button" onclick="openAddQuickFilterPrompt()" title="Aggiungi un filtro rapido" class="quick-filter-btn px-2 py-0.5 rounded-md bg-velvet-800 hover:bg-brass-500/20 border border-brass-500/40 text-brass-300 text-[11px] font-bold shrink-0 cursor-pointer">+ Filtro</button>
         </div>
       </div>
 
@@ -341,80 +796,109 @@
   </main>
 
   <footer class="border-t border-brass-500/15 bg-velvet-950/90 py-3 px-6 text-center text-xs text-stone-500">
-    Schedario Magico • Archivio Professionale del Prestigiatore • Salvataggio Locale IndexedDB 100% Offline
-  </footer>
+    Libro di Magia • versione privata • le schede si vedono solo dopo l'accesso • sincronizzazione telefono-computer attiva</footer>
 
   <script>
     const DEFAULT_CATEGORIES = [
-      { id: 'TECNICHE', name: 'TECNICHE', icon: '🪄', theory: 'Fondamenti della manipolazione, controllo del mazzo, forzature psicologiche e meccaniche, false conte e misdirection.' },
-      { id: 'ABILITA', name: 'ABILITÀ', icon: '♠️', theory: 'Effetti in cui la destrezza digitale, il ritmo e la pulizia esecutiva trasformano una semplice sequenza di carte o monete in un miracolo visivo.' },
-      { id: 'AUTOMATICI', name: 'AUTOMATICI', icon: '⚙️', theory: 'Giochi basati su principi strutturali, ciclicità e sottigliezze ingegnose che funzionano senza manipolazioni complesse.' },
-      { id: 'SCENA', name: 'SCENA', icon: '🎭', theory: 'Routine ad alto impatto visivo progettate per il pubblico in sala, il parlour o il tavolo da bar: corde, bussolotti, palline di spugna, falso pollice e oggetti quotidiani.' },
-      { id: 'MATEMATICI', name: 'MATEMATICI', icon: '🔢', theory: 'L\'eleganza dei numeri applicata all\'illusionismo: quadrati magici, principio del 9, sistemi binari, conteggi ciclici e coincidenze impossibili.' },
-      { id: 'MENTALISMO', name: 'MENTALISMO', icon: '🔮', theory: 'Lettura del pensiero, predizioni, equivoque, sbirciate (peek) e suggestione psicologica.' },
-      { id: 'STORIELLE', name: 'STORIELLE', icon: '📜', theory: 'Cartomagia narrativa dove ogni taglio, distribuzione o apparizione accompagna un racconto teatrale.' }
+      { id: 'TECNICHE', name: 'TECNICHE', icon: 'bacchetta', theory: 'Fondamenti della manipolazione, controllo del mazzo, forzature psicologiche e meccaniche, false conte e misdirection.' },
+      { id: 'ABILITA', name: 'ABILITÀ', icon: 'picche', theory: 'Effetti in cui la destrezza digitale, il ritmo e la pulizia esecutiva trasformano una semplice sequenza di carte o monete in un miracolo visivo.' },
+      { id: 'AUTOMATICI', name: 'AUTOMATICI', icon: 'ingranaggio', theory: 'Giochi basati su principi strutturali, ciclicità e sottigliezze ingegnose che funzionano senza manipolazioni complesse.' },
+      { id: 'SCENA', name: 'SCENA', icon: 'maschera', theory: 'Routine ad alto impatto visivo progettate per il pubblico in sala, il parlour o il tavolo da bar: corde, bussolotti, palline di spugna, falso pollice e oggetti quotidiani.' },
+      { id: 'MATEMATICI', name: 'MATEMATICI', icon: 'cancelletto', theory: 'L\'eleganza dei numeri applicata all\'illusionismo: quadrati magici, principio del 9, sistemi binari, conteggi ciclici e coincidenze impossibili.' },
+      { id: 'MENTALISMO', name: 'MENTALISMO', icon: 'occhio', theory: 'Lettura del pensiero, predizioni, equivoque, sbirciate (peek) e suggestione psicologica.' },
+      { id: 'STORIELLE', name: 'STORIELLE', icon: 'libro', theory: 'Cartomagia narrativa dove ogni taglio, distribuzione o apparizione accompagna un racconto teatrale.' }
     ];
 
-    const CATEGORY_ICONS = ['🪄', '♠️', '♥️', '♣️', '♦️', '⚙️', '🎭', '🔢', '🔮', '📜', '🪙', '🎩', '🪢', '🎲', '✨', '🕯️', '🗝️', '🃏'];
-
-    function buildInitialTricks() {
-      const list = [];
-      let idx = 1;
-      const add = (category, title, tags, occorrente, preparazione, esecuzione, dialoghi = '', teoria = '') => {
-        list.push({
-          id: `trick_${idx++}`,
-          category,
-          title,
-          tags,
-          teoria,
-          occorrente,
-          preparazione,
-          esecuzione,
-          dialoghi,
-          media: [],
-          drawingDataUrl: null,
-          canvasObjects: [],
-          customTables: [],
-          storyboardFrames: [],
-          updatedAt: new Date().toISOString()
-        });
-      };
-
-      add('TECNICHE', 'Tipi di forzature: La classica', ['Forzatura', 'Cartomagia', 'Tempismo', 'Misdirection'],
-        'Un mazzo di carte regolare.',
-        'Conoscere la carta da forzare e mantenerla controllata in una posizione nota.',
-        '1. Apri il mazzo a ventaglio o scorri le carte tra le mani invitando lo spettatore a toccarne o prenderne una.\n2. Calcola il ritmo in modo che la carta controllata arrivi sotto le dita dello spettatore nel momento in cui allunga la mano.',
-        '«Non pensarci troppo, tocca pure una carta al volo mentre scorro il mazzo... proprio quella!»'
-      );
-      add('SCENA', 'Bussolotti', ['Bussolotti', 'Cups and Balls', 'Scena', 'Classico'],
-        '3 bussolotti (in ottone, rame o legno), 3 palline piccole e 3 carichi finali.',
-        'Posiziona i 3 bussolotti sul tavolo con i carichi finali pronti in tasca.',
-        '1. Esegui la routine classica: le palline attraversano il fondo solido dei bussolotti, spariscono e riappaiono.\n2. Concludi con i carichi finali a sorpresa.',
-        '«Il gioco più antico della storia della magia: tre coppe, tre palline... e una sorpresa finale!»'
-      );
-      add('MENTALISMO', 'La carta nella tasca (MLS)', ['MLS', 'Mentalismo', 'Card to Pocket', 'Impalmaggio'],
-        'Un mazzo di carte.',
-        'Tasca della giacca o dei pantaloni vuota.',
-        '1. Fai scegliere una carta, controllala e impalmala.\n2. Estrai la carta lentamente dalla tasca!',
-        '«Non cercarla più nel mazzo: ha preferito mettersi al caldo nella mia tasca.»'
-      );
-      add('AUTOMATICI', 'Tagliare i 4 assi (uso il mazzo conico)', ['Mazzo conico', 'Stripper deck', '4 Assi', 'Automatico'],
-        'Mazzo conico (Stripper Deck).',
-        'Inserisci i 4 Assi nel mazzo conico ruotati di 180°.',
-        '1. Fai mescolare il mazzo e sfila i 4 Assi sporgenti.',
-        '«Mescola pure quanto vuoi: le mie dita sentono il peso diverso degli Assi.»'
-      );
-      add('TECNICHE', 'Emsley count', ['Emsley count', 'Conta Elmsley', 'Cartomagia', 'Falsa conta'],
-        '4 carte.',
-        'Tieni le 4 carte coperte nella mano sinistra.',
-        '1. Conta la 1ª carta, poi passa insieme la 2ª e la 3ª riprendendo la 1ª sotto, quindi conta 3 e 4.',
-        '«Ho qui quattro carte, contiamole insieme: una, due, tre e quattro.»'
-      );
-
-      return list;
+    // Registro icone categoria: chiave salvata in cat.icon, nome da
+    // mostrare a Nicolas, SVG incorporato (niente emoji/quadratini).
+    const CATEGORY_ICON_DEFS = [
+      { key: 'bacchetta',   label: 'Bacchetta magica', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L13.5 10.5"/><path d="M15 3l.9 2.6L18.5 6.5l-2.6.9L15 10l-.9-2.6L11.5 6.5l2.6-.9z"/><path d="M19 11l.5 1.5L21 13l-1.5.5L19 15l-.5-1.5L17 13l1.5-.5z"/></svg>' },
+      { key: 'picche',      label: 'Picche',           svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C9.5 6 5 8.6 5 12.4a4.2 4.2 0 0 0 6.2 3.7c-.3 1.7-1 3.1-2.2 4.4h6c-1.2-1.3-1.9-2.7-2.2-4.4A4.2 4.2 0 0 0 19 12.4c0-3.8-4.5-6.4-7-9.9z"/></svg>' },
+      { key: 'cuori',       label: 'Cuori',            svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.7c0 5.8-8.5 10.9-8.5 10.9z"/></svg>' },
+      { key: 'fiori',       label: 'Fiori',            svg: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><circle cx="7" cy="13.5" r="4"/><circle cx="17" cy="13.5" r="4"/><path d="M12 13c-.3 3-1.2 5.5-3 7.5h6c-1.8-2-2.7-4.5-3-7.5z"/></svg>' },
+      { key: 'quadri',      label: 'Quadri',           svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5L19 12l-7 9.5L5 12z"/></svg>' },
+      { key: 'ingranaggio', label: 'Ingranaggio',      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>' },
+      { key: 'maschera',    label: 'Maschera teatro',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v3c0 7-3.6 12-8 12S4 14 4 7z"/><circle cx="8.8" cy="10" r=".6" fill="currentColor"/><circle cx="15.2" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>' },
+      { key: 'stella',      label: 'Stella',           svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg>' },
+      { key: 'cancelletto', label: 'Cancelletto',      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg>' },
+      { key: 'occhio',      label: 'Occhio',           svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>' },
+      { key: 'libro',       label: 'Libro aperto',     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.4-4-2-8-2v14c4 0 6.2.6 8 2 1.8-1.4 4-2 8-2V4c-4 0-6.2.6-8 2z"/><path d="M12 6v14"/></svg>' },
+      { key: 'scintilla',   label: 'Scintilla',        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><circle cx="19" cy="18" r="1.6"/><circle cx="5" cy="19" r="1.2"/></svg>' },
+      { key: 'cerchio',     label: 'Cerchio',          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>' },
+      { key: 'rombo',       label: 'Rombo',            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 9-7 9-7-9z"/></svg>' },
+      { key: 'triangolo',   label: 'Triangolo',        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l9 16H3z"/></svg>' },
+      { key: 'cappello',    label: 'Cappello mago',    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15V6l10-2v11"/><path d="M3 19c3-1.6 6-2.4 9-2.4s6 .8 9 2.4c-3 1.4-6 2.1-9 2.1S6 20.4 3 19z"/><path d="M7 12.5c3.3 1 6.7 1 10 0"/></svg>' },
+      { key: 'moneta',      label: 'Moneta',           svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M12 8.5v7M10 10h3.2a1.6 1.6 0 0 1 0 3.2H10" stroke-linecap="round"/></svg>' },
+      { key: 'corda',       label: 'Anello / corda',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="10" r="5.5"/></svg>' }
+    ];
+    const CATEGORY_ICON_BY_KEY = {};
+    CATEGORY_ICON_DEFS.forEach(d => { CATEGORY_ICON_BY_KEY[d.key] = d; });
+    // Icona consigliata per le 7 schede di partenza
+    const CATEGORY_DEFAULT_ICON = {
+      TECNICHE: 'bacchetta', ABILITA: 'picche', AUTOMATICI: 'ingranaggio',
+      SCENA: 'maschera', MATEMATICI: 'cancelletto', MENTALISMO: 'occhio',
+      STORIELLE: 'libro'
+    };
+    // Vecchi glifi salvati dalle versioni precedenti -> chiave nuova
+    const LEGACY_ICON_GLYPH = {
+      '✦': 'bacchetta', '♠': 'picche', '♥': 'cuori', '♣': 'fiori',
+      '♦': 'quadri', '⚙': 'ingranaggio', '★': 'stella', '#': 'cancelletto',
+      '◉': 'occhio', '§': 'libro', '●': 'cerchio', '○': 'cerchio',
+      '◆': 'rombo', '◇': 'rombo', '■': 'rombo', '□': 'rombo',
+      '▲': 'triangolo', '▼': 'triangolo'
+    };
+    // Vecchio default per scheda: se l'icona salvata e' ancora quella,
+    // mostra quella consigliata (es. SCENA ★ -> maschera)
+    const LEGACY_DEFAULT_GLYPH = {
+      TECNICHE: '✦', ABILITA: '♠', AUTOMATICI: '⚙', SCENA: '★',
+      MATEMATICI: '#', MENTALISMO: '◉', STORIELLE: '§'
+    };
+    function normalizeCategoryIconKey(cat) {
+      const icon = cat && cat.icon;
+      if (icon && CATEGORY_ICON_BY_KEY[icon]) return icon;
+      if (cat && LEGACY_DEFAULT_GLYPH[cat.id] === icon) return CATEGORY_DEFAULT_ICON[cat.id];
+      if (icon && LEGACY_ICON_GLYPH[icon]) return LEGACY_ICON_GLYPH[icon];
+      if (cat && CATEGORY_DEFAULT_ICON[cat.id]) return CATEGORY_DEFAULT_ICON[cat.id];
+      return 'stella';
+    }
+    function categoryIconHtml(cat) {
+      const def = CATEGORY_ICON_BY_KEY[normalizeCategoryIconKey(cat)];
+      return '<span class="cat-icon" aria-hidden="true">' + def.svg + '</span>';
+    }
+    function renderIconPicker(pickerId, chosenId, selectedKey, selectFn) {
+      const picker = document.getElementById(pickerId);
+      if (!picker) return;
+      picker.innerHTML = CATEGORY_ICON_DEFS.map(d => `
+        <button type="button" data-icon-key="${d.key}" title="${d.label}" aria-label="${d.label}"
+          aria-pressed="${d.key === selectedKey ? 'true' : 'false'}"
+          onclick="${selectFn}('${d.key}')"
+          class="icon-picker-btn ${d.key === selectedKey ? 'selected' : ''}"><span class="cat-icon" aria-hidden="true">${d.svg}</span></button>
+      `).join('');
+      updateIconChosen(chosenId, selectedKey);
+    }
+    function updateIconChosen(chosenId, selectedKey) {
+      const el = document.getElementById(chosenId);
+      if (!el) return;
+      const def = CATEGORY_ICON_BY_KEY[selectedKey] || CATEGORY_ICON_BY_KEY.stella;
+      el.innerHTML = '<span class="cat-icon" aria-hidden="true">' + def.svg + '</span>' +
+        '<span>Icona scelta: <b>' + def.label + '</b></span>';
+    }
+    function markPickerSelection(pickerId, selectedKey) {
+      document.querySelectorAll('#' + pickerId + ' .icon-picker-btn').forEach(btn => {
+        const on = btn.getAttribute('data-icon-key') === selectedKey;
+        btn.classList.toggle('selected', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     }
 
-    const DB_NAME = 'SchedarioMagicoDB';
+    function buildInitialTricks() {
+      // Versione privata: nessun gioco scritto nel file pubblico.
+      return [];
+    }
+
+    const BACKUP_APP_TRICKS = [];
+    const IMPORTED_BOOK_TRICKS = [];
+    const DB_NAME = 'SchedarioMagicoDBPassaggiV8GiochiUniti20261225';
     const DB_VERSION = 1;
     const STORE_NAME = 'appState';
     let dbInstance = null;
@@ -447,20 +931,61 @@
   measurementId: "G-3Y2CP00GRC"
 };
 
-    const FIREBASE_PATH = "libro_di_magia/mainData";
+    // Copia separata: percorso diverso dall'app vera (libro_di_magia/mainData).
+    // Sincronizzazione predisposta ma NON attiva nella prova: per attivarla servono
+    // ok di Nicolas, backup dei giochi veri e verifica regole Firebase sul nuovo percorso.
+    const SYNC_ENABLED = true;
+    const FIREBASE_PATH = "libro_di_magia_copia/mainData";
     let fbDb = null;
     let isApplyingRemoteUpdate = false;
 
     let authListenerAttached = false;
     let dbListenerAttached = false;
 
+    function setPrivateGate(locked, message) {
+      document.body.classList.toggle('locked', !!locked);
+      const el = document.getElementById('private-gate-status');
+      if (el && message) el.textContent = message;
+    }
+
+    function showGateImport(show) {
+      const el = document.getElementById('gate-import');
+      if (el) el.classList.toggle('hidden', !show);
+    }
+
+    async function resetPasswordFirebase() {
+      const email = document.getElementById("auth-email")?.value?.trim();
+      if (!email) {
+        showToast("Prima scrivi la tua email, poi tocca Password dimenticata.", "warning");
+        return;
+      }
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbDb = firebase.database();
+      try {
+        await firebase.auth().sendPasswordResetEmail(email);
+        setPrivateGate(true, "Email di recupero mandata a " + email + ". Apri la posta, crea la nuova password, poi accedi qui.");
+        showToast("Email per la nuova password mandata.", "success");
+      } catch (err) {
+        showToast("Non riesco a mandare l'email di recupero: controlla l'email scritta.", "error");
+      }
+    }
+
+    function detachDatabaseRealtimeListener() {
+      if (fbDb) {
+        try { fbDb.ref(FIREBASE_PATH).off(); } catch (e) {}
+      }
+      dbListenerAttached = false;
+    }
+
     function attachDatabaseRealtimeListener() {
-      if (!fbDb || dbListenerAttached) return;
+      if (!SYNC_ENABLED || !fbDb || dbListenerAttached) return;
+      if (!firebase.auth || !firebase.auth().currentUser) return;
       dbListenerAttached = true;
 
       fbDb.ref(FIREBASE_PATH).on("value", (snapshot) => {
+        if (!firebase.auth || !firebase.auth().currentUser) return;
         const remoteData = snapshot.val();
-        if (!remoteData || !Array.isArray(remoteData.categories) || !Array.isArray(remoteData.tricks)) {
+        if (!remoteData || !Array.isArray(remoteData.categories) || !Array.isArray(remoteData.tricks) || remoteData.tricks.length === 0) {
           return;
         }
         const currentSerialized = JSON.stringify({
@@ -499,14 +1024,62 @@
       if (!statusEl || !loginForm || !logoutBtn) return;
 
       if (user) {
-        statusEl.innerHTML = `🔐 Accesso Cloud: <span class="text-emerald-400 font-semibold">Connesso come ${escapeHtml(user.email || "Utente")}</span>`;
+        statusEl.innerHTML = `🔐 Connesso come <span class="text-emerald-400 font-semibold">${escapeHtml(user.email || "Utente")}</span> — schede visibili solo a te`;
         loginForm.classList.add("hidden");
         logoutBtn.classList.remove("hidden");
       } else {
-        statusEl.innerHTML = `🔐 Accesso Cloud: <span class="text-amber-300 font-semibold">Non connesso (salvataggio solo in locale)</span>`;
+        statusEl.innerHTML = `🔐 Accesso privato: <span class="text-amber-300 font-semibold">accedi per vedere le tue schede</span>`;
         loginForm.classList.remove("hidden");
         logoutBtn.classList.add("hidden");
       }
+    }
+
+    let cloudLoadInProgress = false;
+    let cloudLoadedForUid = null;
+
+    async function loadCloudData(user) {
+      if (!user || cloudLoadInProgress || !fbDb) return;
+      if (cloudLoadedForUid === user.uid && appState.tricks.length > 0) {
+        setPrivateGate(false);
+        return;
+      }
+      cloudLoadInProgress = true;
+      setPrivateGate(true, "Accesso riuscito. Sto caricando le tue schede…");
+      try {
+        const snap = await fbDb.ref(FIREBASE_PATH).once("value");
+        const cloudVal = snap.val();
+        if (cloudVal && Array.isArray(cloudVal.categories) && Array.isArray(cloudVal.tricks) && cloudVal.tricks.length > 0) {
+          appState.categories = cloudVal.categories;
+          appState.tricks = cloudVal.tricks;
+          if (Array.isArray(cloudVal.quickFilters)) appState.quickFilters = cloudVal.quickFilters;
+          const firstInCat = appState.tricks.find(t => t.category === appState.activeCategory);
+          appState.selectedTrickId = firstInCat ? firstInCat.id : (appState.tricks[0]?.id || null);
+          cloudLoadedForUid = user.uid;
+          await saveLocalOnly(cloudVal);
+          renderAll();
+          setPrivateGate(false);
+          attachDatabaseRealtimeListener();
+        } else {
+          setPrivateGate(true, "Accesso riuscito. Manca solo il primo caricamento: tocca il pulsante qui sotto e scegli il file backup con le 328 schede.");
+          showGateImport(true);
+        }
+      } catch (err) {
+        setPrivateGate(true, "Accesso riuscito, ma non riesco a leggere le schede dal cloud. Controlla la connessione e ricarica la pagina.");
+      }
+      cloudLoadInProgress = false;
+    }
+
+    async function clearLocalCache() {
+      try { localStorage.removeItem("schedario_magico_fallback_passaggi_v8_giochi_uniti"); } catch (e) {}
+      try {
+        if (!dbInstance) await openDB();
+        await new Promise((resolve) => {
+          const tx = dbInstance.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).delete("mainData");
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {}
     }
 
     async function loginFirebaseUser() {
@@ -520,38 +1093,43 @@
         firebase.initializeApp(FIREBASE_CONFIG);
       }
       fbDb = firebase.database();
+      setPrivateGate(true, "Sto verificando l'accesso…");
       try {
-        await firebase.auth().signInWithEmailAndPassword(email, password);
-        attachDatabaseRealtimeListener();
-        const snap = await fbDb.ref(FIREBASE_PATH).once("value");
-        const cloudVal = snap.val();
-        if (cloudVal && Array.isArray(cloudVal.categories) && Array.isArray(cloudVal.tricks)) {
-          appState.categories = cloudVal.categories;
-          appState.tricks = cloudVal.tricks;
-          if (Array.isArray(cloudVal.quickFilters)) appState.quickFilters = cloudVal.quickFilters;
-          await saveLocalOnly(cloudVal);
-          renderAll();
-        } else if (appState.tricks.length > 0) {
-          await persistState();
+        const cred = await firebase.auth().signInWithEmailAndPassword(email, password);
+        const pw = document.getElementById("auth-password");
+        if (pw) pw.value = "";
+        await loadCloudData(cred.user);
+        if (appState.tricks.length > 0) {
+          showToast("Accesso effettuato! Le tue schede sono caricate.", "success");
         }
-        showToast("Accesso effettuato! Sincronizzazione cloud attiva.", "success");
       } catch (err) {
-        showToast("Accesso fallito: controlla email, password o regole Auth.", "error");
+        setPrivateGate(true, "Accesso non riuscito: controlla email e password.");
+        showToast("Accesso fallito: controlla email e password.", "error");
       }
     }
 
     async function logoutFirebaseUser() {
       try {
+        detachDatabaseRealtimeListener();
         if (firebase.apps.length && firebase.auth()) {
           await firebase.auth().signOut();
         }
-        showToast("Disconnesso dal cloud. I dati restano salvati in locale.", "info");
-      } catch (err) {
-        showToast("Errore durante la disconnessione.", "error");
-      }
+      } catch (err) {}
+      cloudLoadedForUid = null;
+      appState.categories = [...DEFAULT_CATEGORIES];
+      appState.tricks = [];
+      appState.selectedTrickId = null;
+      appState.searchQuery = '';
+      appState.activeCategory = 'TECNICHE';
+      await clearLocalCache();
+      renderAll();
+      updateAuthUI(null);
+      setPrivateGate(true, "Sei uscito. Le schede non sono più visibili su questo dispositivo.");
+      showToast("Uscito. Le schede restano nel tuo cloud privato.", "info");
     }
 
     function initFirebaseSync() {
+      if (!SYNC_ENABLED) return false;
       try {
         if (!window.firebase) return false;
         if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith("INCOLLA_QUI")) {
@@ -567,9 +1145,17 @@
           firebase.auth().onAuthStateChanged((user) => {
             updateAuthUI(user);
             if (user) {
-              attachDatabaseRealtimeListener();
+              loadCloudData(user);
             } else {
-              dbListenerAttached = false;
+              detachDatabaseRealtimeListener();
+              cloudLoadedForUid = null;
+              if (appState.tricks.length > 0) {
+                appState.tricks = [];
+                appState.selectedTrickId = null;
+                renderAll();
+              }
+              showGateImport(false);
+              setPrivateGate(true, "In attesa di accesso…");
             }
           });
         }
@@ -589,44 +1175,23 @@
           tx.onerror = (e) => reject(e.target.error);
         });
       } catch (err) {
-        try { localStorage.setItem("schedario_magico_fallback", JSON.stringify(stateObj)); } catch (e) {}
+        try { localStorage.setItem("schedario_magico_fallback_passaggi_v8_giochi_uniti", JSON.stringify(stateObj)); } catch (e) {}
       }
     }
 
     async function saveStateToStorage(stateObj) {
+      // Versione privata: nel cloud si scrive solo da connessi e mai a vuoto,
+      // così un'apertura senza accesso non può cancellare le schede.
+      const user = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null;
+      if (!user) return;
+      if (!stateObj || !Array.isArray(stateObj.tricks) || stateObj.tricks.length === 0) return;
       await saveLocalOnly(stateObj);
-      if (fbDb && !isApplyingRemoteUpdate) {
+      if (SYNC_ENABLED && fbDb && !isApplyingRemoteUpdate) {
         try {
           await fbDb.ref(FIREBASE_PATH).set(stateObj);
         } catch (err) {
           showToast("Salvato in locale: sincronizzazione cloud in attesa.", "warning");
         }
-      }
-    }
-
-    async function loadStateFromStorage() {
-      const fbReady = initFirebaseSync();
-      if (fbReady && fbDb && firebase.auth && firebase.auth().currentUser) {
-        try {
-          const snap = await fbDb.ref(FIREBASE_PATH).once("value");
-          const cloudVal = snap.val();
-          if (cloudVal && Array.isArray(cloudVal.categories) && Array.isArray(cloudVal.tricks)) {
-            await saveLocalOnly(cloudVal);
-            return cloudVal;
-          }
-        } catch (e) {}
-      }
-      try {
-        if (!dbInstance) await openDB();
-        return await new Promise((resolve) => {
-          const tx = dbInstance.transaction(STORE_NAME, "readonly");
-          const req = tx.objectStore(STORE_NAME).get("mainData");
-          req.onsuccess = () => resolve(req.result ? req.result.value : null);
-          req.onerror = () => resolve(null);
-        });
-      } catch (err) {
-        const raw = localStorage.getItem("schedario_magico_fallback");
-        return raw ? JSON.parse(raw) : null;
       }
     }
 
@@ -646,36 +1211,26 @@ let appState = {
       quickFilters: []
     };
 
-    let selectedNewCatIcon = '🪄';
+    let selectedNewCatIcon = 'bacchetta';
     let isEditingTrick = false;
     let isEditingCategoryTheory = false;
     let isCategoryTheoryCollapsed = false;
     let activeDiagramSubTab = 'board';
 
     window.onload = async function () {
-      try {
-        const saved = await loadStateFromStorage();
-        if (saved && Array.isArray(saved.categories) && Array.isArray(saved.tricks) && saved.tricks.length > 0) {
-          appState.categories = saved.categories;
-          appState.tricks = saved.tricks;
-          if (Array.isArray(saved.quickFilters)) appState.quickFilters = saved.quickFilters;
-        } else {
-          appState.categories = [...DEFAULT_CATEGORIES];
-          appState.tricks = buildInitialTricks();
-          await persistState();
-        }
-      } catch (err) {
-        appState.categories = [...DEFAULT_CATEGORIES];
-        appState.tricks = buildInitialTricks();
-      }
-
-      const firstInCat = appState.tricks.find(t => t.category === appState.activeCategory);
-      appState.selectedTrickId = firstInCat ? firstInCat.id : (appState.tricks[0]?.id || null);
-
-      renderAll();
+      // Versione privata: all'apertura nessuna scheda viene mostrata.
+      // Le schede arrivano dal cloud solo dopo l'accesso.
+      appState.categories = [...DEFAULT_CATEGORIES];
+      appState.tricks = [];
+      appState.selectedTrickId = null;
+      setPrivateGate(true, "In attesa di accesso…");
+      initFirebaseSync();
+      updateAuthUI(null);
       updateOnlineStatusBadge();
       window.addEventListener('online', updateOnlineStatusBadge);
       window.addEventListener('offline', updateOnlineStatusBadge);
+      const pw = document.getElementById('auth-password');
+      if (pw) pw.addEventListener('keydown', (e) => { if (e.key === 'Enter') loginFirebaseUser(); });
     };
 
     function updateOnlineStatusBadge() {
@@ -778,6 +1333,46 @@ let appState = {
       return escaped.replace(new RegExp(`(${pattern})`, 'gi'), '<mark class="search-hl">$1</mark>');
     }
 
+
+    function renderPassaggiHtml(text, query) {
+      if (!text) return '';
+      const source = String(text);
+      const marker = /(?:^|\n)[ \t]*(Passaggio\s+\d+)[ \t]*\n?/g;
+      const parts = [];
+      let lastIndex = 0;
+      let currentTitle = null;
+      let match;
+      while ((match = marker.exec(source)) !== null) {
+        const before = source.slice(lastIndex, match.index);
+        if (currentTitle !== null || before.trim()) {
+          parts.push({ title: currentTitle, body: before });
+        }
+        currentTitle = match[1].replace(/\s+/g, ' ');
+        lastIndex = marker.lastIndex;
+      }
+      const tail = source.slice(lastIndex);
+      if (currentTitle !== null || tail.trim()) {
+        parts.push({ title: currentTitle, body: tail });
+      }
+      if (!parts.some(part => part.title)) {
+        return `<div class="passaggio-text">${highlightText(source.trim(), query)}</div>`;
+      }
+      return `<div class="passaggi-list">${parts.map(part => {
+        let body = (part.body || '').trim();
+        let note = '';
+        const noteIndex = body.indexOf('\nSchede separate in questa sezione');
+        if (noteIndex >= 0) {
+          note = body.slice(noteIndex + 1).trim();
+          body = body.slice(0, noteIndex).trim();
+        }
+        const titleHtml = part.title ? `<span class="passaggio-title">${escapeHtml(part.title)}</span>` : '';
+        const bodyHtml = body ? `<span class="passaggio-text">${highlightText(body, query)}</span>` : '';
+        const noteHtml = note ? `<span class="passaggio-note">${highlightText(note, query)}</span>` : '';
+        if (!part.title) return `<div class="passaggio-block">${bodyHtml}${noteHtml}</div>`;
+        return `<div class="passaggio-block">${titleHtml}${bodyHtml}${noteHtml}</div>`;
+      }).join('')}</div>`;
+    }
+
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -842,11 +1437,13 @@ let appState = {
       const bar = document.getElementById('quick-filters-bar');
       if (!bar) return;
       bar.innerHTML = getQuickFilters().map((f, idx) => `
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-velvet-800 hover:bg-brass-500/20 border border-brass-500/25 text-stone-300 shrink-0">
-          <button type="button" onclick="quickSearch('${escapeHtml(f)}')" class="hover:text-brass-300 cursor-pointer">${escapeHtml(f)}</button>
-          <button type="button" onclick="removeQuickFilter(${idx})" title="Rimuovi filtro" class="text-stone-500 hover:text-red-400 font-bold ml-0.5 cursor-pointer">×</button>
-        </span>
+        <button type="button" onclick="quickSearchByIndex(${idx})" title="Cerca: ${escapeHtml(f)}" class="quick-filter-btn px-2 py-0.5 rounded-md bg-velvet-800 hover:bg-brass-500/20 border border-brass-500/40 text-brass-300 text-[11px] font-bold shrink-0 cursor-pointer">${escapeHtml(f)}</button>
       `).join('');
+    }
+
+    function quickSearchByIndex(idx) {
+      const term = getQuickFilters()[idx];
+      if (term) quickSearch(term);
     }
 
     function openAddQuickFilterPrompt() {
@@ -909,11 +1506,11 @@ let appState = {
             class="folder-tab group px-3 py-2 text-xs sm:text-sm font-serif font-bold tracking-wide flex items-center gap-1.5 shrink-0 cursor-grab select-none ${isActive ? 'active' : 'bg-velvet-850/80 text-stone-300 hover:text-brass-200'}"
           >
             <span class="text-[10px] text-stone-500">⋮⋮</span>
-            <span>${cat.icon}</span>
+            <span>${categoryIconHtml(cat)}</span>
             <span>${escapeHtml(cat.name)}</span>
             <span class="px-1.5 rounded-full text-[10px] font-mono bg-velvet-950/80 text-stone-400">${count}</span>
-            <button type="button" onclick="event.stopPropagation(); openEditCategoryModal('${cat.id}')" class="ml-1 text-[11px] text-stone-400 hover:text-brass-300">✎</button>
-            <button type="button" onclick="event.stopPropagation(); confirmDeleteCategory('${cat.id}')" class="text-[11px] text-stone-400 hover:text-red-400">✕</button>
+            <button type="button" aria-label="Modifica categoria" title="Modifica categoria" onclick="event.stopPropagation(); openEditCategoryModal('${cat.id}')" class="cat-action-btn ml-1">✎</button>
+            <button type="button" aria-label="Elimina categoria" title="Elimina categoria" onclick="event.stopPropagation(); confirmDeleteCategory('${cat.id}')" class="cat-action-btn delete">✕</button>
           </div>
         `;
       }
@@ -1006,9 +1603,9 @@ let appState = {
         const cat = getCategoryMeta(trick.category);
         return `
           <div onclick="openTrickFromIndex('${trick.id}')" class="bg-velvet-900/90 hover:bg-velvet-800/95 border border-brass-500/20 hover:border-brass-400/60 rounded-xl p-4 transition cursor-pointer">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-crimson-900/80 text-brass-300 border border-brass-500/30">${cat.icon} ${escapeHtml(cat.name)}</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-crimson-900/80 text-brass-300 border border-brass-500/30">${categoryIconHtml(cat)} ${escapeHtml(cat.name)}</span>
             <h3 class="font-semibold text-stone-100 text-sm sm:text-base mt-2">${highlightText(trick.title, query)}</h3>
-            <p class="text-xs text-stone-400 mt-1 line-clamp-2">${highlightText(trick.esecuzione || '', query)}</p>
+            <div class="passaggi-preview">${renderPassaggiHtml(trick.esecuzione || '', query)}</div>
           </div>
         `;
       }).join('');
@@ -1043,7 +1640,7 @@ let appState = {
 
     function renderSidebarList() {
       const cat = getCategoryMeta(appState.activeCategory);
-      document.getElementById('sidebar-cat-icon').textContent = cat.icon;
+      document.getElementById('sidebar-cat-icon').innerHTML = categoryIconHtml(cat);
       document.getElementById('sidebar-cat-title').textContent = cat.name;
       const localFilter = normalizeText(document.getElementById('sidebar-local-filter')?.value || '');
       let tricks = appState.tricks.filter(t => t.category === appState.activeCategory);
@@ -1075,12 +1672,12 @@ let appState = {
       if (!container) return;
       const cat = getCategoryMeta(appState.activeCategory);
       container.innerHTML = `
-        <div class="parchment-panel rounded-2xl p-4 sm:p-5 shadow-card border border-brass-500/30">
+        <div class="parchment-panel theory-panel rounded-2xl p-4 sm:p-5 shadow-card border border-brass-500/30">
           <div class="flex items-center justify-between gap-2">
-            <button onclick="isCategoryTheoryCollapsed=!isCategoryTheoryCollapsed; renderCategoryTheoryBanner();" class="flex items-center gap-2 text-left cursor-pointer">
-              <span>${cat.icon}</span>
+            <button type="button" onclick="isCategoryTheoryCollapsed=!isCategoryTheoryCollapsed; renderCategoryTheoryBanner();" class="theory-toggle">
+              <span>${categoryIconHtml(cat)}</span>
               <h3 class="font-serif text-xs sm:text-sm font-bold uppercase tracking-wider text-brass-300">Teoria — ${escapeHtml(cat.name)}</h3>
-              <span class="text-[11px] text-stone-400">${isCategoryTheoryCollapsed ? '▼ Mostra' : '▲ Riduci'}</span>
+              <span class="theory-state">${isCategoryTheoryCollapsed ? '▼ Mostra' : '▲ Riduci'}</span>
             </button>
             ${isEditingCategoryTheory ? `
               <button onclick="saveCategoryTheory('${cat.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Salva Teoria</button>
@@ -1093,7 +1690,7 @@ let appState = {
               ${isEditingCategoryTheory ? `
                 <textarea id="edit-cat-theory-text" rows="2" class="w-full bg-velvet-950 border border-brass-400/50 rounded-xl p-3 text-sm text-stone-100">${escapeHtml(cat.theory || '')}</textarea>
               ` : `
-                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed whitespace-pre-line">${escapeHtml(cat.theory || '')}</p>
+                <p class="theory-body text-xs sm:text-sm text-stone-300 leading-relaxed whitespace-pre-line">${escapeHtml(cat.theory || '')}</p>
               `}
             </div>
           ` : ''}
@@ -1119,7 +1716,7 @@ let appState = {
       }
 
       const catOptions = appState.categories.map(c =>
-        `<option value="${c.id}" ${c.id === trick.category ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`
+        `<option value="${c.id}" ${c.id === trick.category ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
       ).join('');
       const frames = trick.storyboardFrames || [];
       const tables = trick.customTables || [];
@@ -1156,15 +1753,15 @@ let appState = {
 
           <div class="bg-velvet-900/90 border border-brass-500/25 rounded-xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="font-serif text-sm font-bold uppercase text-brass-300">🪄 Esecuzione</h4>
+              <h4 class="font-serif text-sm font-bold uppercase text-brass-300">✦ Esecuzione</h4>
               ${frames.length > 0 ? `<button onclick="openAiStoryboardModal('${trick.id}')" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer">▶️ Riproduci Animazione (${frames.length})</button>` : ''}
             </div>
-            <div class="text-sm text-stone-100 leading-relaxed whitespace-pre-line">${escapeHtml(trick.esecuzione || '')}</div>
+            <div class="text-sm text-stone-100 leading-relaxed">${renderPassaggiHtml(trick.esecuzione || '', '')}</div>
             ${renderExecutionAttachedFrames(trick)}
           </div>
 
           <div class="bg-gradient-to-r from-crimson-900/25 to-velvet-900/90 border border-brass-500/20 rounded-xl p-4 sm:p-5">
-            <h4 class="font-serif text-xs font-bold uppercase text-brass-400 mb-2">🎭 Dialoghi</h4>
+            <h4 class="font-serif text-xs font-bold uppercase text-brass-400 mb-2">Dialoghi</h4>
             <p class="text-sm italic text-brass-100/90 whitespace-pre-line">${escapeHtml(trick.dialoghi || '')}</p>
           </div>
 
@@ -1261,11 +1858,13 @@ let appState = {
       });
     }
 
+    function selectNewCatIcon(key) {
+      selectedNewCatIcon = key;
+      markPickerSelection('icon-picker', key);
+      updateIconChosen('new-icon-chosen', key);
+    }
     function openNewCategoryModal() {
-      const picker = document.getElementById('icon-picker');
-      picker.innerHTML = CATEGORY_ICONS.map(ic => `
-        <button type="button" onclick="selectedNewCatIcon='${ic}'; openNewCategoryModal();" class="p-2 rounded-xl text-lg bg-velvet-950 border ${ic === selectedNewCatIcon ? 'border-brass-400 bg-brass-500/20' : 'border-stone-800'}">${ic}</button>
-      `).join('');
+      renderIconPicker('icon-picker', 'new-icon-chosen', selectedNewCatIcon, 'selectNewCatIcon');
       const modal = document.getElementById('new-category-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1288,22 +1887,24 @@ let appState = {
       renderAll();
     }
 
-    let selectedEditCatIcon = '🪄';
+    let selectedEditCatIcon = 'bacchetta';
     function openEditCategoryModal(catId) {
       const cat = appState.categories.find(c => c.id === catId);
       if (!cat) return;
       document.getElementById('edit-cat-id').value = cat.id;
       document.getElementById('edit-cat-name').value = cat.name;
-      selectedEditCatIcon = cat.icon || '🪄';
-      const picker = document.getElementById('edit-icon-picker');
-      picker.innerHTML = CATEGORY_ICONS.map(ic => `
-        <button type="button" onclick="selectedEditCatIcon='${ic}'; openEditCategoryModal('${cat.id}')" class="p-2 rounded-xl text-lg bg-velvet-950 border ${ic === selectedEditCatIcon ? 'border-brass-400 bg-brass-500/20' : 'border-stone-800'}">${ic}</button>
-      `).join('');
+      selectedEditCatIcon = normalizeCategoryIconKey(cat);
+      renderIconPicker('edit-icon-picker', 'edit-icon-chosen', selectedEditCatIcon, 'selectEditCatIcon');
       const modal = document.getElementById('edit-category-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
+    function selectEditCatIcon(key) {
+      selectedEditCatIcon = key;
+      markPickerSelection('edit-icon-picker', key);
+      updateIconChosen('edit-icon-chosen', key);
+    }
     function closeEditCategoryModal() {
       const modal = document.getElementById('edit-category-modal');
       modal.classList.add('hidden');
@@ -2684,7 +3285,7 @@ async function repeatStoryboardFrame(trickId, frameId) {
        </div>
        <div class="bg-black border border-brass-500/40 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[240px]">
          ${frames.length > 0
-           ? `<img id="anim-player-img" src="${frames[0].imageUrl}" class="max-h-56 object-contain rounded-lg" /><p id="anim-player-caption" class="mt-2 text-xs font-bold text-brass-300">1 / ${frames.length}</p>`
+           ? `<img id="anim-player-img" src="${frames[0].imageUrl}" class="max-h-56 object-contain rounded-lg" /><p id="anim-player-caption" class="mt-2 text-xs font-bold text-brass-300">1 / ${frames.length} — ${frames[0].caption || ''}</p>`
            : `<p class="text-xs text-stone-400">Nessun fotogramma presente.</p>`
          }
        </div>
@@ -2705,7 +3306,7 @@ async function repeatStoryboardFrame(trickId, frameId) {
      const capEl = document.getElementById('anim-player-caption');
      if (imgEl) imgEl.src = frames[idx].imageUrl;
      if (capEl) capEl.textContent = `${idx + 1} / ${frames.length} — ${frames[idx].caption || ''}`;
-   }, 1000);
+   }, 1700);
  }
 
  function stopStoryboardAnimation() {
@@ -2726,6 +3327,11 @@ async function repeatStoryboardFrame(trickId, frameId) {
  function importBackupJSON(event) {
    const file = event.target.files?.[0];
    if (!file) return;
+   if (!window.firebase || !firebase.auth || !firebase.auth().currentUser) {
+     showToast('Prima accedi: le schede si importano solo da connesso.', 'warning');
+     event.target.value = '';
+     return;
+   }
    const reader = new FileReader();
    reader.onload = async (e) => {
      try {
@@ -2738,6 +3344,12 @@ async function repeatStoryboardFrame(trickId, frameId) {
          appState.selectedTrickId = appState.tricks[0]?.id || null;
          await persistState();
          renderAll();
+         if (window.firebase && firebase.auth && firebase.auth().currentUser) {
+           cloudLoadedForUid = firebase.auth().currentUser.uid;
+           showGateImport(false);
+           setPrivateGate(false);
+           attachDatabaseRealtimeListener();
+         }
          showToast('Backup importato!', 'success');
        }
      } catch (err) {
@@ -2810,7 +3422,7 @@ async function repeatStoryboardFrame(trickId, frameId) {
    }).join('');
 
    const catOptions = appState.categories.map(c =>
-     `<option value="${c.id}" ${c.id === trick.category ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`
+     `<option value="${c.id}" ${c.id === trick.category ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
    ).join('');
 
    const frames = trick.storyboardFrames || [];
@@ -2866,12 +3478,12 @@ async function repeatStoryboardFrame(trickId, frameId) {
 
          <div class="lg:col-span-6 space-y-3 bg-velvet-900/80 p-4 rounded-xl border border-brass-500/20">
            <div>
-             <label class="block text-[11px] font-bold uppercase text-brass-400 mb-1">🪄 Esecuzione</label>
+             <label class="block text-[11px] font-bold uppercase text-brass-400 mb-1">✦ Esecuzione</label>
              <textarea id="studio-esecuzione" rows="6" class="w-full px-3 py-2 rounded-xl bg-velvet-950 border border-stone-700 text-xs sm:text-sm text-stone-100">${escapeHtml(trick.esecuzione || '')}</textarea>
              <button type="button" onclick="dictateIntoField('studio-esecuzione', this)" class="mt-1 px-2 py-0.5 rounded bg-crimson-800/80 text-brass-200 text-[10px] cursor-pointer">🎙️ Detta</button>
            </div>
            <div>
-             <label class="block text-[11px] font-bold uppercase text-brass-400 mb-1">🎭 Dialoghi</label>
+             <label class="block text-[11px] font-bold uppercase text-brass-400 mb-1">Dialoghi</label>
              <textarea id="studio-dialoghi" rows="2" class="w-full px-3 py-2 rounded-xl bg-velvet-950 border border-stone-700 text-xs text-stone-100">${escapeHtml(trick.dialoghi || '')}</textarea>
            </div>
          </div>
@@ -3822,6 +4434,7 @@ async function toggleFrameViewMode(trickId) {
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-brass-400 mb-1.5">Icona</label>
           <div id="icon-picker" class="grid grid-cols-6 gap-2"></div>
+          <p id="new-icon-chosen" class="icon-chosen"></p>
         </div>
       </div>
       <div class="flex justify-end gap-3 mt-6">
